@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Leonida Hunter</title>
+<meta name="description" content="Unofficial GTA VI trophy and collectible hunter with best routes.">
+<meta name="theme-color" content="#1b2133">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hunter">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preload" href="barlow-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<canvas id="map" tabindex="0" aria-label="Map of Leonida. Use the arrow keys to move, plus and minus to zoom."></canvas>
+<div id="tip" hidden></div>
+
+<aside id="panel" aria-label="Places, trophies and routes">
+  <button id="grab" type="button" aria-label="Expand or shrink the panel"><span></span></button>
+  <div id="browse">
+    <div class="top">
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="map" type="button">Map</button>
+        <button role="tab" aria-selected="false" data-tab="trophies" type="button">Trophies</button>
+        <button role="tab" aria-selected="false" data-tab="mine" type="button">Mine</button>
+      </div>
+      <label class="search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 4 4"/></svg>
+        <input id="q" type="search" placeholder="Search places" autocomplete="off" aria-label="Search places, streets and towns"></label>
+    </div>
+    <div class="body"><nav id="rail" aria-label="Kinds of places"></nav><div id="list" class="scroll"></div></div>
+  </div>
+  <div id="detail" class="scroll" hidden></div>
+</aside>
+
+<div id="controls">
+  <button type="button" id="find"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2 6h5l2-3h6l2 3h5v14H2zm10 11a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9z"/></svg>Find me</button>
+  <button type="button" id="here" class="ctl" hidden>Around me</button>
+  <button type="button" id="layer" class="ctl" aria-pressed="false">Satellite</button>
+  <div class="zoom ctl">
+    <button type="button" id="in" aria-label="Zoom in">+</button>
+    <button type="button" id="out" aria-label="Zoom out">&minus;</button>
+  </div>
+</div>
+<button type="button" id="go" hidden></button>
+<div id="banner" role="status" hidden></div>
+<p id="credit"><button type="button" id="about">Map credits, CC BY 4.0</button></p>
+
+<dialog id="loc" aria-label="Find me from a picture">
+  <button type="button" id="locx" aria-label="Close">&times;</button>
+  <div id="loctext" aria-live="polite"></div>
+  <div id="stage" hidden><img id="shot" alt="Your picture"></div>
+  <button type="button" class="btn main wide" id="mid" hidden>My arrow is in the middle</button>
+  <div id="locacts">
+    <button type="button" class="btn main wide" id="locshot">Take a picture</button>
+    <button type="button" class="btn wide" id="locpick">Choose a picture</button>
+    <button type="button" class="btn wide" id="loctap">Tap the map instead</button>
+    <p class="trust">Your picture stays on this device. Nothing is uploaded.</p>
+  </div>
+  <input type="file" id="cam" accept="image/*" capture="environment" hidden><input type="file" id="pic" accept="image/*" hidden>
+</dialog>
+
+<dialog id="info">
+  <h2>About Leonida Hunter</h2>
+  <p>An unofficial fan app. It isn't connected to Rockstar Games, Take-Two or Sony.</p>
+  <p>Places, roads, photos and map images come from the GTADB.ORG community: <a href="https://map.gtadb.org" target="_blank" rel="noopener">GTA VI Landmarks Data and Map Tiles</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. The map is recoloured here, and routes are worked out from their road data.</p>
+  <p>Map icons are redrawn from the game by <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map (fbritoferreira)</a>, CC BY 4.0. A few are our own.</p>
+  <p>Collectibles, tips and player screenshots come from <a href="https://gta6.gg/map" target="_blank" rel="noopener">gta6.gg</a>, built on <a href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener">GTAVIMap by Jean Ropke</a>, and from Open GTA 6 Map, both CC BY 4.0. This app merges and sorts them. Screenshots belong to their owners.</p>
+  <p>Trophy facts were checked against <a href="https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/" target="_blank" rel="noopener">PowerPyx</a> and <a href="https://www.gtaboom.com/every-gta-6-trophy-and-achievement-at-launch-and-how-to-unlock-them-fc5f" target="_blank" rel="noopener">GTA BOOM</a>, which have full written guides.</p>
+  <p>What you mark, your position and your pictures stay on this device.</p>
+  <form method="dialog"><button class="btn main wide">Close</button></form>
+</dialog>
+<script src="pins.js"></script>
+<script src="map.js"></script>
+<script src="finds.js"></script>
+<script src="trophies.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
